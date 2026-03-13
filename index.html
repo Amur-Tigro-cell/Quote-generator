@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Quotidian — Daily Wisdom</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="bg-layer"></div>
+  <div class="grain"></div>
+
+  <header class="header">
+    <div class="logo">Quotidian</div>
+    <div class="tag">Real words. Real people.</div>
+  </header>
+
+  <main class="main">
+
+    <div class="card" id="quoteCard">
+      <div class="card-inner">
+        <div class="quote-mark">&ldquo;</div>
+        <p class="quote-text" id="quoteText">Every moment is a fresh beginning.</p>
+        <div class="quote-divider"></div>
+        <div class="quote-meta">
+          <span class="quote-author" id="quoteAuthor">— T.S. Eliot</span>
+          <span class="quote-category" id="quoteCategory">inspire</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button class="btn btn-primary" id="newQuoteBtn" onclick="app.fetchQuote()">
+        <span class="btn-text">New Quote</span>
+        <span class="btn-icon">↻</span>
+      </button>
+      <button class="btn btn-secondary" id="copyBtn" onclick="app.copyQuote()">
+        <span class="btn-text">Copy</span>
+        <span class="btn-icon">⎘</span>
+      </button>
+      <button class="btn btn-secondary" id="favoriteBtn" onclick="app.toggleFavorite()">
+        <span class="btn-text">Save</span>
+        <span class="btn-icon" id="favIcon">♡</span>
+      </button>
+    </div>
+
+    <div class="category-row">
+      <span class="cat-label">Category:</span>
+      <div class="cat-chips" id="catChips">
+        <button class="chip active" data-cat="inspire" onclick="app.setCategory(this)">Inspire</button>
+        <button class="chip" data-cat="life" onclick="app.setCategory(this)">Life</button>
+        <button class="chip" data-cat="wisdom" onclick="app.setCategory(this)">Wisdom</button>
+        <button class="chip" data-cat="success" onclick="app.setCategory(this)">Success</button>
+        <button class="chip" data-cat="love" onclick="app.setCategory(this)">Love</button>
+        <button class="chip" data-cat="happiness" onclick="app.setCategory(this)">Happiness</button>
+      </div>
+    </div>
+
+    <div class="status-bar">
+      <span id="statusMsg" class="status-msg"></span>
+    </div>
+
+    <section class="favorites-section" id="favoritesSection" style="display:none;">
+      <h2 class="section-title">Saved Quotes</h2>
+      <div class="favorites-list" id="favoritesList"></div>
+      <button class="btn btn-ghost" onclick="app.clearFavorites()">Clear all</button>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <span>Powered by <a href="https://zenquotes.io" target="_blank">ZenQuotes API</a></span>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/api.js"></script>
+  <script src="js/favorites.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
